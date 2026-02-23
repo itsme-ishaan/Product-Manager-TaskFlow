@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow | Product Owner Keynote</title>
+<style>
+    /* IMPORTING FUTURISTIC FONTS */
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Space+Grotesk:wght@300;500;700;800&display=swap');
+
+    :root {
+        --bg-dark: #030305;
+        --bg-panel: rgba(25, 25, 35, 0.7);
+        --primary: #818cf8; 
+        --secondary: #c084fc; 
+        --accent: #2dd4bf; 
+        --text-main: #ffffff;
+        --text-muted: #94a3b8;
+        --glass-border: rgba(255, 255, 255, 0.1);
+        --glow: 0 0 30px rgba(129, 140, 248, 0.4);
+        /* Logo specific variables */
+        --logo-primary: #4f46e5;
+        --logo-secondary: #d946ef;
+        --logo-accent: #0ea5e9;
+        --logo-tick: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        background-color: var(--bg-dark);
+        background-image: 
+            radial-gradient(circle at 10% 20%, rgba(129, 140, 248, 0.15), transparent 30%),
+            radial-gradient(circle at 90% 80%, rgba(192, 132, 252, 0.15), transparent 30%);
+        font-family: 'Outfit', sans-serif;
+        color: var(--text-main);
+        overflow: hidden;
+        height: 100vh; width: 100vw;
+    }
+
+    /* --- SLIDE ENGINE --- */
+    .slides-container { height: 100vh; width: 100%; position: relative; perspective: 1000px; }
+
+    .slide {
+        height: 100vh; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center;
+        padding: 4vw; position: absolute; top: 0; left: 0; opacity: 0; 
+        transform: translateY(30px) scale(0.98);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        pointer-events: none;
+    }
+
+    .slide.active { opacity: 1; transform: translateY(0) scale(1); pointer-events: all; z-index: 10; }
+
+    /* --- UI COMPONENTS --- */
+    .krmu-logo-container { margin-top: 20px; margin-bottom: 1rem; filter: drop-shadow(0 0 15px rgba(255,255,255,0.3)); animation: float 6s ease-in-out infinite; }
+    .krmu-logo { width: 160px; height: auto; display: block; }
+
+    .glass-card {
+        background: var(--bg-panel); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+        border: 1px solid var(--glass-border); border-radius: 32px; padding: 40px;
+        box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+    }
+
+    h1 {
+        font-family: 'Space Grotesk', sans-serif; font-size: 5rem; font-weight: 800; line-height: 1; margin-bottom: 15px;
+        background: linear-gradient(135deg, #fff 0%, var(--primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        letter-spacing: -3px;
+    }
+
+    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 3rem; margin-bottom: 20px; color: var(--text-main); }
+    .tagline { font-size: 1.1rem; color: var(--accent); letter-spacing: 5px; text-transform: uppercase; margin-bottom: 1rem; font-weight: 700; }
+    .role-text { font-size: 1.4rem; color: var(--secondary); font-weight: 600; margin-bottom: 20px; border-left: 3px solid var(--secondary); padding-left: 20px; }
+
+    /* --- 3D APEX LOGO INTEGRATION --- */
+    .apex-logo-card {
+        display: flex; align-items: center; gap: 30px; padding: 40px 60px;
+        background: rgba(20, 20, 25, 0.5); border: 1px solid var(--glass-border); border-radius: 40px;
+        box-shadow: 0 50px 100px rgba(0,0,0,0.8), inset 0 0 30px rgba(255,255,255,0.05), inset 0 0 10px rgba(217, 70, 239, 0.2);
+        backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+        transform-style: preserve-3d; transition: transform 0.1s; position: relative; margin: 20px 0;
+    }
+    .apex-logo-card::before {
+        content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) translateZ(-50px);
+        width: 200px; height: 200px; background: radial-gradient(circle, var(--logo-primary), var(--logo-secondary));
+        filter: blur(80px); opacity: 0.4; z-index: -1; animation: pulseGlow 4s infinite alternate;
+    }
+    .icon-container { width: 120px; height: 120px; position: relative; transform: translateZ(60px); filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5)); }
+    .orbit-ring { fill: none; stroke: url(#ringGradient); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 200 60; transform-origin: center; animation: spinRing 6s linear infinite; filter: drop-shadow(0 0 10px var(--logo-accent)); }
+    .core-tick { fill: none; stroke: url(#tickGradient); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 150; stroke-dashoffset: 150; animation: drawTick 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards; filter: drop-shadow(0 0 15px var(--logo-tick)); }
+    .data-particle { fill: #fff; filter: drop-shadow(0 0 8px #fff); transform-origin: center; animation: orbitParticle 3s linear infinite; }
+    .logo-text-wrapper { transform: translateZ(40px); position: relative; }
+    .logo-text { font-family: 'Space Grotesk', sans-serif; font-size: 5.5rem; font-weight: 800; line-height: 1; letter-spacing: -3px; display: flex; align-items: center; position: relative; overflow: hidden; }
+    .text-task { color: #ffffff; }
+    .text-flow { background: linear-gradient(to right, var(--logo-accent), var(--logo-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-left: 5px; }
+    .logo-text::after { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.8), transparent); transform: skewX(-25deg); animation: lightSweep 4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+    /* --- DIAGRAMS --- */
+    .diagram-container { width: 100%; display: flex; justify-content: center; align-items: center; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 20px; border: 1px solid var(--glass-border); }
+
+    /* --- NAVIGATION --- */
+    .nav-controls { position: fixed; bottom: 30px; right: 40px; display: flex; gap: 15px; z-index: 100; background: rgba(0,0,0,0.6); padding: 12px; border-radius: 50px; backdrop-filter: blur(15px); border: 1px solid var(--glass-border); }
+    .nav-btn { background: rgba(255,255,255,0.05); border: none; color: white; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.3s; font-size: 1.2rem; }
+    .nav-btn:hover { background: var(--primary); box-shadow: 0 0 20px var(--primary); transform: scale(1.1); }
+    .slide-counter { position: fixed; bottom: 45px; left: 40px; font-family: 'Space Grotesk', monospace; color: var(--text-muted); font-size: 1.3rem; z-index: 100; }
+
+    /* --- SPRINT CYCLE ANIMATION --- */
+    @keyframes spinDotted {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    /* --- ANIMATIONS --- */
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+    @keyframes spinRing { 100% { transform: rotate(360deg); } }
+    @keyframes orbitParticle { 0% { transform: rotate(0deg) translateX(45px) rotate(0deg); } 100% { transform: rotate(360deg) translateX(45px) rotate(-360deg); } }
+    @keyframes drawTick { to { stroke-dashoffset: 0; } }
+    @keyframes pulseGlow { 0% { opacity: 0.3; transform: translate(-50%, -50%) translateZ(-50px) scale(0.9); } 100% { opacity: 0.6; transform: translate(-50%, -50%) translateZ(-50px) scale(1.1); } }
+    @keyframes lightSweep { 0%, 20% { left: -100%; } 80%, 100% { left: 200%; } }
+</style>
+</head> 
+<body>
+
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+<div class="slide-counter"><span id="current-slide">01</span> / <span id="total-slides">08</span></div>
+<div class="nav-controls">
+    <button class="nav-btn" onclick="prevSlide()">&#8592;</button>
+    <button class="nav-btn" onclick="nextSlide()">&#8594;</button>
+</div>
+
+<div class="slides-container">
+
+    <section class="slide active">
+        <div style="transform: scale(0.85); display: flex; flex-direction: column; align-items: center; width: 100%;">
+            <div class="krmu-logo-container"><img src="logo.png" alt="KRMU Logo" class="krmu-logo"></div>
+            <div class="tagline">Agile Project Case Study</div>
+            
+            <div class="apex-logo-card" id="logoCard">
+                <div class="icon-container">
+                    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0ea5e9" /><stop offset="100%" stop-color="#d946ef" />
+                            </linearGradient>
+                            <linearGradient id="tickGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#10b981" /><stop offset="100%" stop-color="#4f46e5" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="orbit-ring" cx="60" cy="60" r="45" />
+                        <circle class="data-particle" cx="60" cy="60" r="5" />
+                        <path class="core-tick" d="M 35 60 L 55 80 L 90 35" />
+                    </svg>
+                </div>
+                <div class="logo-text-wrapper">
+                    <div class="logo-text"><span class="text-task">Task</span><span class="text-flow">Flow</span></div>
+                </div>
+            </div>
+
+            <div class="role-text">Presented by: Shekhar (Product Manager & Owner)</div>
+            <div class="glass-card" style="text-align: center; max-width: 800px;">
+                <p style="font-size: 1.3rem; line-height: 1.7; color: var(--text-muted);">Bridging the gap between academic needs and technical innovation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide">
+        <h2>The Product Vision</h2>
+        <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; width: 100%; max-width: 1200px; align-items: center;">
+            <div class="diagram-container" style="background: rgba(0,0,0,0.4); padding: 40px; border-radius: 30px;">
+                <svg width="100%" height="350" viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="250" cy="175" r="100" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="10" opacity="0.5" />
+                    <circle cx="250" cy="175" r="50" fill="var(--primary)" opacity="0.2" />
+                    <circle cx="250" cy="175" r="45" fill="var(--bg-dark)" stroke="var(--primary)" stroke-width="2" />
+                    <text x="250" y="182" text-anchor="middle" fill="white" font-family="Space Grotesk" font-size="18" font-weight="bold" letter-spacing="1">GOAL</text>
+                    <line x1="250" y1="20" x2="250" y2="75" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
+                    <text x="250" y="15" text-anchor="middle" fill="var(--accent)" font-family="Outfit" font-size="16" font-weight="bold">Strategy</text>
+                    <line x1="350" y1="175" x2="430" y2="175" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
+                    <text x="440" y="180" text-anchor="start" fill="var(--accent)" font-family="Outfit" font-size="16" font-weight="bold">Vision</text>
+                    <line x1="250" y1="275" x2="250" y2="330" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
+                    <text x="250" y="345" text-anchor="middle" fill="var(--accent)" font-family="Outfit" font-size="16" font-weight="bold">Execution</text>
+                </svg>
+            </div>
+            <div class="glass-card" style="padding: 30px; border-left: 4px solid var(--secondary);">
+                <h3 style="color: var(--secondary); margin-bottom: 15px;">Vision Highlights</h3>
+                <ul style="color: var(--text-muted); line-height: 1.8; list-style: none; padding: 0;">
+                    <li><span style="color: var(--accent);">▹</span> Strategic ERP Alignment</li>
+                    <li><span style="color: var(--accent);">▹</span> User Value Proposition</li>
+                    <li><span style="color: var(--accent);">▹</span> Agile Technical Execution</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide">
+        <div class="glass-card" style="width: 100%; max-width: 1100px;">
+            <div class="tagline" style="text-align: center;">Market Need</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+                <div style="background: rgba(239, 68, 68, 0.1); padding: 25px; border-radius: 20px; border-left: 5px solid #ef4444;">
+                    <h3 style="color: #ef4444;">The Chaos</h3>
+                    <p>Student data fragmentation across silos causes submission delays and productivity loss.</p>
+                </div>
+                <div style="background: rgba(45, 212, 191, 0.1); padding: 25px; border-radius: 20px; border-left: 5px solid var(--accent);">
+                    <h3 style="color: var(--accent);">The Solution</h3>
+                    <p>TaskFlow: A bespoke, high-concurrency hub built for the KRMU ecosystem.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide">
+        <h2>Agile & Scrum Process</h2>
+        <div class="diagram-container" style="max-width: 1000px; height: 450px;">
+            <svg width="700" height="350" viewBox="0 0 700 350" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="140" width="120" height="70" rx="15" fill="var(--primary)" opacity="0.3" stroke="var(--primary)" stroke-width="2" />
+                <text x="80" y="180" text-anchor="middle" fill="white" font-size="14" font-weight="bold">BACKLOG</text>
+
+                <line x1="140" y1="175" x2="200" y2="175" stroke="white" stroke-width="2" stroke-dasharray="5" />
+                
+                <g style="animation: spinDotted 15s linear infinite; transform-origin: 350px 175px;">
+                    <circle cx="350" cy="175" r="85" fill="none" stroke="var(--secondary)" stroke-width="4" stroke-dasharray="12, 8" opacity="0.8" />
+                    <polygon points="350,85 365,100 335,100" fill="var(--secondary)" transform="rotate(45, 350, 175)" />
+                </g>
+                <text x="350" y="180" text-anchor="middle" fill="white" font-family="Space Grotesk" font-size="18" font-weight="800" letter-spacing="2">2-WEEK SPRINT</text>
+
+                <line x1="500" y1="175" x2="560" y2="175" stroke="white" stroke-width="2" stroke-dasharray="5" />
+
+                <rect x="560" y="140" width="120" height="70" rx="15" fill="var(--accent)" opacity="0.3" stroke="var(--accent)" stroke-width="2" />
+                <text x="620" y="180" text-anchor="middle" fill="white" font-size="14" font-weight="bold">RELEASE</text>
+            </svg>
+        </div>
+        <p style="margin-top: 20px; color: var(--text-muted); font-style: italic;">Iterative delivery ensures 100% alignment with stakeholder expectations.</p>
+    </section>
+
+    <section class="slide">
+        <h2>Prioritized User Stories</h2>
+        <div class="glass-card" style="width: 100%; max-width: 1100px; padding: 20px;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <tr style="border-bottom: 1px solid var(--glass-border);"><th style="padding: 15px; color: var(--secondary);">User Role</th><th style="padding: 15px; color: var(--secondary);">Requirement</th><th style="padding: 15px; color: var(--secondary);">Value</th></tr>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);"><td style="padding: 15px;">Student</td><td style="padding: 15px;">Dark Mode Dashboard</td><td style="padding: 15px; color: var(--accent);">Eye Comfort</td></tr>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);"><td style="padding: 15px;">Student</td><td style="padding: 15px;">Mark Tasks as Done</td><td style="padding: 15px; color: var(--accent);">Tracking</td></tr>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);"><td style="padding: 15px;">Admin</td><td style="padding: 15px;">Bulk Task Addition</td><td style="padding: 15px; color: var(--accent);">Efficiency</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <section class="slide">
+        <h2>Product Roadmap</h2>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 100%; max-width: 1200px;">
+            <div class="glass-card" style="text-align: center;"><h3>Current</h3><p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">Core Dashboard, CRUD Tasks, Theme Engine.</p></div>
+            <div class="glass-card" style="text-align: center; border-color: var(--secondary);"><h3>Next</h3><p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">Email Reminders, Calendar Integration.</p></div>
+            <div class="glass-card" style="text-align: center; border-color: var(--accent);"><h3>Future</h3><p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">AI Productivity Bot, Batch-wide Sync.</p></div>
+        </div>
+    </section>
+
+    <section class="slide">
+        <h2>Live Prototype View</h2>
+        <div class="glass-card" style="width: 85%; max-width: 1000px; padding: 0; overflow: hidden; border-color: var(--primary); background: #000;">
+            <div style="background: rgba(255,255,255,0.1); padding: 12px 20px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--glass-border);">
+                <div style="display: flex; gap: 6px;"><div style="width:12px; height:12px; border-radius:50%; background:#ff5f56;"></div><div style="width:12px; height:12px; border-radius:50%; background:#ffbd2e;"></div><div style="width:12px; height:12px; border-radius:50%; background:#27c93f;"></div></div>
+                <div style="background: rgba(255,255,255,0.1); padding: 4px 15px; border-radius: 4px; font-size: 0.75rem; color: var(--text-muted); flex: 1; text-align: center; font-family: monospace;">localhost:5000/dashboard</div>
+            </div>
+            <div style="width: 100%; height: 400px; overflow-y: auto;"><img src="dashboard.png" alt="Dashboard UI" style="width: 100%; height: auto; display: block; filter: brightness(0.9);"></div>
+        </div>
+        <p style="margin-top: 20px; color: var(--accent);">✨ Fully Responsive Glassmorphism Architecture</p>
+    </section>
+
+    <section class="slide">
+        <div class="glass-card" style="text-align: center; max-width: 700px; border-color: var(--primary);">
+            <h1 style="font-size: 4rem;">Thank You</h1>
+            <p style="font-size: 1.5rem; color: var(--text-muted); margin: 20px 0;">Any questions about the Product Vision?</p>
+            <div style="margin-top: 30px; border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                <p style="color: var(--accent); font-weight: bold;">Shekhar - Product Owner</p>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">TaskFlow: The Future of Campus Productivity</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    let currentSlideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const logoCard = document.getElementById('logoCard');
+    
+    document.getElementById('total-slides').innerText = totalSlides < 10 ? '0' + totalSlides : totalSlides;
+
+    function updateSlide() {
+        slides.forEach(slide => slide.classList.remove('active'));
+        slides[currentSlideIndex].classList.add('active');
+        let displayNum = currentSlideIndex + 1;
+        document.getElementById('current-slide').innerText = displayNum < 10 ? '0' + displayNum : displayNum;
+    }
+
+    function nextSlide() { if (currentSlideIndex < totalSlides - 1) { currentSlideIndex++; updateSlide(); } }
+    function prevSlide() { if (currentSlideIndex > 0) { currentSlideIndex--; updateSlide(); } }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSlide();
+    });
+
+    // 3D TILT EFFECT FOR LOGO
+    document.addEventListener('mousemove', (e) => {
+        if (currentSlideIndex === 0 && logoCard) {
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 30;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 30;
+            logoCard.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        }
+    });
+
+    document.addEventListener('mouseleave', () => {
+        if(logoCard) logoCard.style.transform = `rotateY(0deg) rotateX(0deg)`;
+    });
+
+    updateSlide();
+</script>
+
+</body> 
+</html>
